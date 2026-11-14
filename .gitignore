@@ -1,0 +1,12 @@
+﻿# ---- 构建产物 ----
+bin/
+obj/
+artifacts/
+.vs/
+*.user
+*.suo
+
+# ---- 发布二进制（体积 / 授权原因不入库，用源码构建）----
+release/*.exe
+release/*.old.exe
+项目记忆.md

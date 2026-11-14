@@ -1,0 +1,32 @@
+**/bin/
+**/obj/
+.vs/
+.vscode/
+.idea/
+.scratch/
+artifacts/
+TestResults/
+coverage/
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+*.log
+*.tmp
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.*.local.json
+*.pfx
+*.p12
+*.pem
+*.key
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

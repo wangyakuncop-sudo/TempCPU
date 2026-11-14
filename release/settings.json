@@ -1,0 +1,19 @@
+{
+  "Theme": "Transparent",
+  "AccentColor": "#00D4E0",
+  "AutoStart": true,
+  "ClickThrough": true,
+  "AlwaysOnTop": true,
+  "DesktopMode": true,
+  "CpuWarningThreshold": 70,
+  "CpuCriticalThreshold": 90,
+  "MemoryWarningThreshold": 75,
+  "MemoryCriticalThreshold": 90,
+  "WindowLeft": 2164,
+  "WindowTop": 16,
+  "MonitorPosition": {
+    "DeviceName": "\\\\.\\DISPLAY1",
+    "HorizontalRatio": 0.9926605504587156,
+    "VerticalRatio": 0.019417475728155338
+  }
+}

@@ -1,0 +1,11 @@
+# 第三方组件声明
+
+## WinRing0（release/WinRing0x64.sys）
+
+- **来源**：openlibsys.org 的 WinRing0 内核驱动（1.2.0 系），作者 hiyohiyo 等；网络上另有多个镜像仓库。
+- **许可**：modified BSD License（BSD 3 条款变体）。本仓库按**原样**分发该二进制，未做修改；完整的许可文本随上游项目提供，使用前请以上游原文为准。
+- **用途**：仅用于通过 `IOCTL_OLS_READ_PCI_CONFIG` / `IOCTL_OLS_WRITE_PCI_CONFIG` 访问 PCI 配置空间，读取 AMD SMN 寄存器 `0x59800`（CPU 温度）。程序不调用该驱动的任意内存读写、MSR、IO 端口等其他能力。
+- **安全提示**：内核驱动可以绕过系统隔离执行特权操作，微软自 2024 年起把 WinRing0 列入「易受攻击驱动」阻止列表（HVCI 开启的机器上会被拒绝加载）。
+  - `release/install-driver.cmd` 会以管理员权限把驱动注册为 `start= system` 的系统服务，**只在受控、知情的机器上执行**。
+  - 不需要 CPU 温度时可以完全不安装该驱动，其余指标照常工作（温度显示 `--`）。
+- 该二进制与本仓库源码的许可相互独立；本项目源码未声明开源许可证。

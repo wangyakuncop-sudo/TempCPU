@@ -1,0 +1,20 @@
+系统监控 —— 独立运行包
+========================
+
+文件说明
+  system-monitor.exe    主程序（自包含单文件，双击即可运行）
+  WinRing0x64.sys       开源温度驱动（openlibsys.org，modified BSD 许可）
+  install-driver.cmd    一次性安装驱动脚本（首次使用运行一次即可）
+  test-ioctl.ps1        可选：命令行温度自检
+
+首次使用
+  1) 双击 install-driver.cmd，弹出 UAC 时点「是」。
+     （安装驱动为系统服务并设为开机自启，只需做这一次）
+  2) 双击 system-monitor.exe。
+
+温度来源
+  CPU 温度直接读取 AMD Ryzen 的 SMN 寄存器 0x59800，
+  换算方法与 Linux 内核 k10temp 相同，不依赖任何第三方监控软件。
+
+命令行自检（可选）
+  powershell -ExecutionPolicy Bypass -File test-ioctl.ps1
