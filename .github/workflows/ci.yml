@@ -1,0 +1,36 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: 环境信息
+        run: |
+          dotnet --version
+          dotnet --list-runtimes
+
+      - name: 构建
+        run: dotnet build system-monitoring/SystemMonitoring.sln -c Release --nologo
+
+      - name: 回归检查
+        run: dotnet run --project system-monitoring/SystemMonitoring.RegressionTests/SystemMonitoring.RegressionTests.csproj -c Release --no-build
