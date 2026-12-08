@@ -20,7 +20,9 @@ Windows 任务栏左下角的桌面性能挂件：**2 行 × 3 列六格**，C# 
 ```
 system-monitoring/                      源码与回归测试
   SystemMonitoring/                     WPF 主程序
-    MainWindow.xaml(.cs)                六格渲染 + 采样调度 + 分层窗口行为
+    MainWindow.xaml(.cs)                六格渲染、托盘接口、调色板
+    MainWindow.Sampling.cs              每秒采样调度（DispatcherTimer + Task.Run）
+    MainWindow.WindowChrome.cs          分层窗口：穿透 / 置顶钩子 / Shell 归属 / 任务栏定位（P/Invoke）
     SettingsWindow.xaml(.cs)            阈值 / 主题 / 主色 / 自启 / 穿透
     Models/                             Settings、SystemSnapshot（6 个 record）
     Services/                           各路采样器与工具类（见下）
